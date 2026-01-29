@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>عيد ميلاد سعيد</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      font-family: 'Tahoma', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      text-align: center;
+      margin-top: 50px;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 22px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .shape {
+      position: absolute;
+      bottom: -100px;
+      font-size: 40px;
+      animation: floatUp 8s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .gallery {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      z-index: 10;
+    }
+
+    .gallery img {
+      max-width: 200px;   /* أقصى عرض */
+      height: auto;       /* الطول يتظبط تلقائي */
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .gallery img.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="message-box">
+    <h1 id="typing"></h1>
+  </div>
+
+  <div class="gallery">
+    <img src="IMG_20250617_193507_822.jpg" alt="ذكرى 1">
+    <img src="IMG-20230105-WA0062.jpg" alt="ذكرى 2">
+    <img src="IMG-20240218-WA0048.jpg" alt="ذكرى 3">
+    <img src="IMG-20240214-WA0145_1.jpg" alt="ذكرى 4">
+    <img src="IMG-20240212-WA0082.jpg" alt="ذكرى 4">
+  </div>
+
+  <script>
+    // النص اللي هيتكتب تدريجيًا
+    const text = `عيد ميلاد سعيد يا أجمل إنسانة في حياتي ❤️
+من أول يوم عرفتك فيه وأنا حاسس إن الدنيا بقت ألوانها أجمل.
+كل لحظة معاك هي ذكرى غالية، وكل ابتسامة منك بتخلي قلبي يطير من الفرح.
+بحبك أكتر من أي كلام ممكن اكتبه، وإن شاء الله نفضل مع بعض طول العمر و ربنا يخليكى ليا يا لوليتى💖`;
+
+    let i = 0;
+    const speed = 70; 
+    const typingElement = document.getElementById("typing");
+
+    function typeWriter() {
+      if (i < text.length) {
+        typingElement.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        // بعد ما الرسالة تخلص، الصور تظهر واحدة واحدة
+        showImages();
+      }
+    }
+    typeWriter();
+
+    // أشكال القلوب والبالونات
+    const shapes = ["🎈","❤️","💖","💘","💝"];
+
+    function createShape() {
+      const shape = document.createElement("div");
+      shape.classList.add("shape");
+      shape.innerText = shapes[Math.floor(Math.random() * shapes.length)];
+      
+      shape.style.left = Math.random() * window.innerWidth + "px";
+      shape.style.fontSize = (30 + Math.random() * 40) + "px";
+      
+      document.body.appendChild(shape);
+
+      setTimeout(() => {
+        shape.remove();
+      }, 8000);
+    }
+
+    setInterval(createShape, 500);
+
+    // الصور تظهر واحدة واحدة
+    function showImages() {
+      const images = document.querySelectorAll(".gallery img");
+      images.forEach((img, index) => {
+        setTimeout(() => {
+          img.classList.add("show");
+        }, index * 1000); // كل صورة بعد ثانية من اللي قبلها
+      });
+    }
+  </script>
+</body>
+</html>
